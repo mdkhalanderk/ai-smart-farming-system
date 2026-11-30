@@ -1,0 +1,324 @@
+{
+  "price_model": {
+    "model_file": "random_forest_model.pkl",
+    "model_type": "<class 'sklearn.ensemble._hist_gradient_boosting.gradient_boosting.HistGradientBoostingRegressor'>",
+    "parameters": {
+      "categorical_features": "from_dtype",
+      "early_stopping": "auto",
+      "interaction_cst": null,
+      "l2_regularization": 0.1,
+      "learning_rate": 0.07,
+      "loss": "squared_error",
+      "max_bins": 255,
+      "max_depth": 10,
+      "max_features": 1.0,
+      "max_iter": 200,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "quantile": null,
+      "random_state": 42,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "train_rows": 10515,
+    "test_rows": 2629,
+    "regression_metrics": {
+      "train_r2": 0.9144,
+      "train_mae": 219.33,
+      "train_rmse": 470.51,
+      "test_r2": 0.8117,
+      "test_mae": 271.4,
+      "test_rmse": 459.38,
+      "unit": "INR per Quintal"
+    },
+    "regime_categorization": {
+      "thresholds": "Low <= 1800, Medium <= 2750, High > 2750",
+      "training_tier_accuracy": 84.88,
+      "test_regime_accuracy": 77.48,
+      "test_confusion_matrix_3x3": [
+        [
+          285,
+          282,
+          12
+        ],
+        [
+          38,
+          911,
+          90
+        ],
+        [
+          1,
+          169,
+          841
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "Low (<=1800)",
+        "Medium (1800-2750)",
+        "High (>2750)"
+      ]
+    },
+    "tolerance_band_accuracy": {
+      "tolerance_10pct": 66.34,
+      "tolerance_15pct": 78.89,
+      "tolerance_20pct": 85.51
+    },
+    "trend_directional_accuracy": {
+      "binary_sign_accuracy": 37.69,
+      "three_state_backend_accuracy": 37.96,
+      "backend_definition": "diff = predicted_price - lag_1; if abs(diff) < 5.0: trend='stable' elif diff > 0: trend='up' else: trend='down'"
+    },
+    "time_series_cross_validation_training_only": {
+      "n_splits": 5,
+      "mean_validation_tier_accuracy": 80.89,
+      "fold_accuracies": [
+        81.39,
+        79.0,
+        78.6,
+        84.36,
+        81.11
+      ],
+      "mean_validation_r2": 0.725,
+      "fold_r2_scores": [
+        0.8515,
+        0.7039,
+        0.7854,
+        0.8142,
+        0.4701
+      ]
+    },
+    "permutation_feature_importance_test": {
+      "lag_1": {
+        "mean": 526.9622,
+        "std": 7.2673
+      },
+      "rolling_7": {
+        "mean": 45.0162,
+        "std": 0.8909
+      },
+      "lag_3": {
+        "mean": 32.317,
+        "std": 1.3433
+      },
+      "day_of_year": {
+        "mean": 5.9809,
+        "std": 1.111
+      },
+      "commodity_code": {
+        "mean": 4.8051,
+        "std": 1.3019
+      },
+      "market_code": {
+        "mean": 3.9376,
+        "std": 0.8858
+      },
+      "humidity": {
+        "mean": 3.6502,
+        "std": 0.5258
+      },
+      "district_code": {
+        "mean": 1.7294,
+        "std": 0.1574
+      },
+      "temperature": {
+        "mean": 0.8401,
+        "std": 0.4191
+      },
+      "variety_code": {
+        "mean": 0.4589,
+        "std": 0.6554
+      },
+      "rain": {
+        "mean": 0.433,
+        "std": 0.2492
+      },
+      "day": {
+        "mean": 0.3657,
+        "std": 0.8648
+      },
+      "year": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "grade_code": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "wind_speed": {
+        "mean": -0.2286,
+        "std": 0.1764
+      },
+      "day_of_week": {
+        "mean": -0.2569,
+        "std": 0.5984
+      },
+      "month": {
+        "mean": -1.301,
+        "std": 0.1333
+      },
+      "season": {
+        "mean": -1.586,
+        "std": 0.3502
+      },
+      "lag_7": {
+        "mean": -2.2274,
+        "std": 0.7373
+      }
+    }
+  },
+  "yield_model": {
+    "model_file": "yield_model.joblib",
+    "pipeline_steps": [
+      "preprocessor",
+      "regressor"
+    ],
+    "final_regressor_class": "<class 'sklearn.ensemble._forest.RandomForestRegressor'>",
+    "parameters": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "criterion": "squared_error",
+      "max_depth": 16,
+      "max_features": 1.0,
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 2,
+      "min_samples_split": 4,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 100,
+      "n_jobs": -1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "train_rows": 2400,
+    "test_rows": 600,
+    "regression_metrics": {
+      "train_r2": 0.9978,
+      "train_mae": 0.4549,
+      "train_rmse": 1.1286,
+      "test_r2": 0.9902,
+      "test_mae": 1.1596,
+      "test_rmse": 2.6307,
+      "unit": "tonnes per hectare"
+    },
+    "tier_categorization": {
+      "thresholds_from_train_terciles": "Low <= 2.00, Medium (2.00, 4.42], High > 4.42",
+      "training_tier_accuracy": 96.12,
+      "test_tier_accuracy": 93.17,
+      "test_confusion_matrix_3x3": [
+        [
+          194,
+          12,
+          0
+        ],
+        [
+          8,
+          167,
+          15
+        ],
+        [
+          0,
+          6,
+          198
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "Low (<= 2.0)",
+        "Med (2.0-4.4)",
+        "High (> 4.4)"
+      ]
+    },
+    "kfold_cross_validation_training_only": {
+      "n_splits": 5,
+      "mean_validation_tier_accuracy": 91.5,
+      "fold_accuracies": [
+        90.83,
+        92.5,
+        91.04,
+        90.0,
+        93.12
+      ],
+      "mean_validation_r2": 0.9854,
+      "fold_r2_scores": [
+        0.9855,
+        0.9826,
+        0.9878,
+        0.982,
+        0.9892
+      ]
+    }
+  },
+  "disease_model": {
+    "model_file": "best_multicrop_model.pth",
+    "val_acc": 86.56195402145386,
+    "test_clean_acc": 83.62,
+    "test_field_aug_acc": 78.33,
+    "architecture": "VMamba-Tiny + ResidualMLPHead",
+    "per_crop_clean": {
+      "cotton": 75.41,
+      "maize": 89.31,
+      "potato": 76.78,
+      "rice": 99.06,
+      "sugarcane": 88.39,
+      "tomato": 96.0,
+      "wheat": 81.25
+    },
+    "sample_counts": {
+      "training": {
+        "correct": 12848,
+        "total": 12856,
+        "accuracy": 99.94
+      },
+      "validation": {
+        "correct": 992,
+        "total": 1146,
+        "accuracy": 86.56
+      },
+      "test_clean": {
+        "correct": 980,
+        "total": 1172,
+        "accuracy": 83.62
+      },
+      "test_field_aug": {
+        "correct": 918,
+        "total": 1172,
+        "accuracy": 78.33
+      }
+    }
+  },
+  "overall_system_accuracy_comparison": {
+    "stages": [
+      "Training",
+      "Validation",
+      "Test"
+    ],
+    "disease_detection": [
+      99.94,
+      86.56,
+      83.62
+    ],
+    "price_forecasting": [
+      91.44,
+      80.89,
+      81.17
+    ],
+    "yield_prediction": [
+      96.12,
+      91.5,
+      93.17
+    ],
+    "overall_average": [
+      95.83,
+      86.32,
+      85.99
+    ]
+  }
+}
