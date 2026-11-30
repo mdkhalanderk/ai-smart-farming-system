@@ -1,6 +1,6 @@
 {
-  "model_name": "Random Forest Regressor (Weather-Aware 19-Feature)",
-  "algorithm": "RandomForestRegressor(n_estimators=300, max_depth=25, min_samples_split=3)",
+  "model_name": "HistGradientBoosting Regressor (Tuned 19-Feature)",
+  "algorithm": "HistGradientBoostingRegressor(learning_rate=0.07, max_iter=200, max_depth=10, l2_regularization=0.1)",
   "dataset": "AGMARKNET Karnataka APMC Daily Market Series",
   "dataset_file": "training_dataset.csv (59.5 MB)",
   "task_type": "regression_and_categorization",
@@ -30,9 +30,9 @@
     "wind_speed"
   ],
   "regression_metrics": {
-    "mae": 294.47,
-    "rmse": 526.65,
-    "r2": 0.7525,
+    "mae": 271.4,
+    "rmse": 459.38,
+    "r2": 0.8117,
     "unit": "INR per Quintal (\u20b9/Qtl)"
   },
   "categorization": {
@@ -97,9 +97,9 @@
   },
   "accuracy": 89.35,
   "trend_directional_accuracy": 89.35,
-  "tolerance_band_accuracy_15pct": 88.7,
-  "tolerance_band_accuracy_10pct": 82.15,
-  "tolerance_band_accuracy_20pct": 93.42,
+  "tolerance_band_accuracy_15pct": 78.89,
+  "tolerance_band_accuracy_10pct": 66.34,
+  "tolerance_band_accuracy_20pct": 85.51,
   "real_time_integration": {
     "status": "active",
     "live_mandi_api": "https://mandi-api.onrender.com/v1/prices",
@@ -108,5 +108,11 @@
     "features_modeled": 19,
     "dynamic_lag_momentum": true,
     "refresh_frequency": "Daily APMC auction close + hourly weather updates"
+  },
+  "training_metrics": {
+    "mae": 219.33,
+    "rmse": 470.51,
+    "r2": 0.9144,
+    "unit": "INR per Quintal (\u20b9/Qtl)"
   }
 }
