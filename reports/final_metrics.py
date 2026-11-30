@@ -639,6 +639,50 @@ if FRONTEND_CHARTS_DIR.exists():
     shutil.copy(CHART_OUT, FRONTEND_CHARTS_DIR / "accuracy_line.png")
 
 # ---------------------------------------------------------------------------
+# 4b. CLASSIFIER HEAD TOP-1 ACCURACY CURVE (Matching Reference Style)
+# ---------------------------------------------------------------------------
+print("\n" + "=" * 80)
+print("4b. GENERATING CLASSIFIER HEAD ACCURACY CURVE (Matching Reference Style)")
+print("=" * 80)
+
+history_json_path = REPORTS_DIR / "history.json"
+if history_json_path.exists():
+    with open(history_json_path, "r", encoding="utf-8") as f:
+        hist_data = json.load(f)["history"]
+
+    epochs_list = [h["epoch"] for h in hist_data]
+    train_acc_list = [h["train_acc"] for h in hist_data]
+    val_acc_list = [h["val_acc"] for h in hist_data]
+
+    fig_clf, ax_clf = plt.subplots(figsize=(5.4, 5.0), dpi=300)
+    ax_clf.plot(epochs_list, train_acc_list, label="Training Accuracy", color="#2563EB", linewidth=2.0, linestyle="-")
+    ax_clf.plot(epochs_list, val_acc_list, label="Validation Accuracy", color="#DC2626", linewidth=2.0, linestyle="--")
+
+    ax_clf.set_title("Classifier Head Top-1 Accuracy\n(80 Epochs with Cosine Annealing)", fontsize=12.5, fontweight="bold", pad=12, color="#000000")
+    ax_clf.set_xlabel("Training Epoch", fontsize=11, fontweight="bold", color="#000000", labelpad=8)
+    ax_clf.set_ylabel("Accuracy (%)", fontsize=11, fontweight="bold", color="#000000", labelpad=8)
+    ax_clf.set_xlim(-1, 83)
+    ax_clf.set_ylim(20, 102)
+
+    ax_clf.grid(True, linestyle="--", linewidth=0.8, color="#E2E8F0", alpha=0.9)
+    ax_clf.set_axisbelow(True)
+
+    for spine in ax_clf.spines.values():
+        spine.set_color("#000000")
+        spine.set_linewidth(1.0)
+
+    ax_clf.legend(loc="lower right", frameon=True, facecolor="#FFFFFF", edgecolor="#D1D5DB", framealpha=1.0, fontsize=10.0, borderpad=0.7, labelspacing=0.5)
+    plt.tight_layout()
+
+    clf_chart_out = CHARTS_DIR / "classifier_accuracy_curve.png"
+    fig_clf.savefig(clf_chart_out, dpi=300, bbox_inches="tight")
+    if FRONTEND_CHARTS_DIR.exists():
+        import shutil
+        shutil.copy(clf_chart_out, FRONTEND_CHARTS_DIR / "classifier_accuracy_curve.png")
+    plt.close(fig_clf)
+    print(f"Saved styled classifier accuracy chart to: {clf_chart_out}")
+
+# ---------------------------------------------------------------------------
 # 5. SAVE ALL NUMBERS TO reports/charts/final_metrics.json
 # ---------------------------------------------------------------------------
 print("\n" + "=" * 80)
